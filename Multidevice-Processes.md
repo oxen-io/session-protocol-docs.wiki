@@ -1,3 +1,5 @@
+Last update Sept 22, 2019
+
 Add Secondary device to any device that’s not a secondary device
 * Ensure selected identity device isn’t already a secondary device, it becomes a primary device
 * Primary device stops ignoring pairing requests
