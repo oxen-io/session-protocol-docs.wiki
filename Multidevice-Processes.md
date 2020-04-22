@@ -1,0 +1,40 @@
+Add Secondary device to any device that’s not a secondary device
+* Ensure selected identity device isn’t already a secondary device, it becomes a primary device
+* Primary device stops ignoring pairing requests
+* Secondary device with no identity, selects registration as secondary device
+   * A new identity is created
+   * User enters primary key where a pairing request is sent to the primary device
+* Primary device on receiving a pair request
+   * Prompts user for acceptance
+   * If accepted
+      * primary devices signs a grant authorization and sends it to the secondary device over DM.
+      * A relationship is made between primary/secondary device like a friend request/contact accept but doesn’t use the normal loki friend system
+      * We send nickname, contact list, etc? To the secondary device
+      * We update the public device map the file server on the primary pub key user object to include the new secondary device
+* Secondary device sign the initial signature again and sends it back to the primary device
+   * Secondary device updates it’s secondary pub key user object on the file server to show it’s a slave of a primary device
+   * The registration is now done.
+   * Secondary device official sets something to accept it’s fate
+   * Secondary device sends FRs to all currently known contacts
+      * Does contact have multiple devices
+         * Yes: send FR to all their devices
+         * No: send FR to their single identity
+* Primary devices sends new device registration to all contacts?
+* Secondary device sends a friend request to all contacts?
+
+
+Unpair secondary device from primary device
+* Primary device signs the pairing signature and sends it ?
+* If this is the last secondary device on primary, de-escalate primary to normal device
+
+
+Any type of device receiving a message:
+* Make sure we have the latest device map from file server
+* Receiving messages is from multi-device?
+   * Sender pubkey is currently a friend?
+      * Is there a pending friend request?
+      * If not already a friend then is sender pubkey is also mapped to someone that is a friend?
+
+
+Any type of device sending a message:
+* Make sure we have the latest device map from file server
