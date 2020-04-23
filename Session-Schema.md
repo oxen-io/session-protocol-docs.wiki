@@ -1,23 +1,23 @@
 Desktop SQLCipher/SQLite Schema
 
 Signal migration summary:
-v2 - expiring messages
-v3 - index changes
-v4 - conversations
-v5 - 404 (note says it was dropped)
-v6 - first loki specific changes, groups, keys
-v7 - session upgrade
-v8 - full text search
-v9 - attachments
-v10 - unprocessed upgrade
-v11 - moved groups into conversations
+- v2 - expiring messages
+- v3 - index changes
+- v4 - conversations
+- v5 - 404 (note says it was dropped)
+- v6 - first loki specific changes, groups, keys
+- v7 - session upgrade
+- v8 - full text search
+- v9 - attachments
+- v10 - unprocessed upgrade
+- v11 - moved groups into conversations
 
 Loki migration summary:
-v1 - serverId, servers for open groups, add default chat and rss feeds
-v2 - pairingAuthorisations for multidevice
-v3 - guardNodes
+- v1 - serverId, servers for open groups, add default chat and rss feeds
+- v2 - pairingAuthorisations for multidevice
+- v3 - guardNodes
 
-up to Signal v11, Loki v3
+Current Schema, up to Signal v11, Loki v3:
 ```
     `CREATE TABLE messages(
       id STRING PRIMARY KEY ASC,
