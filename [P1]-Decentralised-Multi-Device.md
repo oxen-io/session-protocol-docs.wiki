@@ -37,4 +37,11 @@ If a user stays offline for more than `X` days, the other user will still have a
 
 ## Drawbacks
 
+### Too many messages
+
+This is one of the biggest drawbacks to the strategy above. There are a lot of `Devices` messages being sent back and forth. There are a few ways we can mitigate this problem:
+1. Send the devices in the background messages that gets sent after adopting a new session
+    - This would mean that the TTL for messages and `Devices` message has to match.
+2. When sending a `Devices` message, store the timestamp for when it was sent and only re-send the devices after X days have passed from the stored timestamp.
+
 ### Edge cases
