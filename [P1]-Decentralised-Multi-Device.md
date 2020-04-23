@@ -95,6 +95,6 @@ This can maybe be solved by checking if `B` is friends with `A` and only discard
 
 Currently open groups use the mappings on the file server to map messages from a slave device to a master device. Making it decentralised will break this.
 
-### Possible solution
+#### Possible solution
 Alice generates a unique identifier and links it with her open group account. Each device she owns will use this identifier when sending messages and so the open group server can map it to the correct user and return the message with the correct user profile.
 
