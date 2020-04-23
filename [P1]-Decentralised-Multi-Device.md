@@ -26,6 +26,8 @@ Upon receiving a `Devices` message, all a user has to do is verify the mappings 
 
 If a user stays offline for more than `X` days, the other user will still have a local copy until they send a new updated mapping over and thus still ensure messages get sent correctly.
 
+![mermaid-diagram-20200423110909](https://user-images.githubusercontent.com/4365065/80048207-dd031280-8552-11ea-9612-ce3521f8b85f.png)
+
 ## Drawbacks
 
 ### Edge cases
