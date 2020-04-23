@@ -12,6 +12,20 @@ It also currently complicates the code as you essentially have to fetch the devi
 
 ## New Proposal
 
+This new method involves sending a `Devices` message which basically contains an array of device mappings to the other user. This message is sent if the following occurs:
+- User establishes new session with another
+    - New friend
+    - Session reset
+    - Group session request
+- User added or removed a device
+- `X` amount of days have passed before previous message, where `X` <= Max TTL
+
+The last 2 cases send a message to all the friends of the current user.
+
+Upon receiving a `Devices` message, all a user has to do is verify the mappings and store them in the database. Any subsequent message send/receive can then use this local copy until another `Devices` message is received.
+
+If a user stays offline for more than `X` days, the other user will still have a local copy until they send a new updated mapping over and thus still ensure messages get sent correctly.
+
 ## Drawbacks
 
 ### Edge cases
