@@ -44,6 +44,14 @@ This is one of the biggest drawbacks to the strategy above. There are a lot of `
     - This would mean that the TTL for messages and `Devices` message has to match.
 2. When sending a `Devices` message, store the timestamp for when it was sent and only re-send the devices after X days have passed from the stored timestamp.
 
+These messages also need to be sent to every friend you have. This will be doubled if you link a new device as the new device will also share its own devices when a new session has been established.
+
+We can make it so we only send `Devices` messages if:
+- We are adding or removing a device
+- If we have linked devices
+
+This should cut down the messages if you don't use multi-device at all.
+
 ## Edge cases
 
 There are also a few edge cases that we need to handle.
