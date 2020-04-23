@@ -2,7 +2,7 @@ TODO
 
 # post data
 ```
-HTTP POST http://127.0.0.1/store
+HTTPS POST https://127.0.0.1/store
 body: "hello world"
 headers:
 - X-Loki-recipient: "mypubkey"
@@ -12,7 +12,7 @@ headers:
 ```
 # get data
 ```
-HTTP GET http://127.0.0.1/retrieve
+HTTPS GET https://127.0.0.1/retrieve
 headers:
 - X-Loki-recipient: "mypubkey"
 - X-Loki-last-hash: "" (optional)
