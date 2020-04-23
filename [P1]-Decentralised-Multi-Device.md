@@ -26,7 +26,14 @@ Upon receiving a `Devices` message, all a user has to do is verify the mappings 
 
 If a user stays offline for more than `X` days, the other user will still have a local copy until they send a new updated mapping over and thus still ensure messages get sent correctly.
 
-![mermaid-diagram-20200423110909](https://user-images.githubusercontent.com/4365065/80048207-dd031280-8552-11ea-9612-ce3521f8b85f.png)
+### Establishing sessions
+![mermaid-diagram-20200423111920](https://user-images.githubusercontent.com/4365065/80048714-4a637300-8554-11ea-9a27-b551a47dbd0c.png)
+
+### Adding or removing devices
+![mermaid-diagram-20200423111920](https://user-images.githubusercontent.com/4365065/80049007-28b6bb80-8555-11ea-8ded-4cc3145a2e7f.png)
+
+### X Days have passed
+![mermaid-diagram-20200423112849](https://user-images.githubusercontent.com/4365065/80049207-9cf15f00-8555-11ea-99fa-191e1186f2ce.png)
 
 ## Drawbacks
 
