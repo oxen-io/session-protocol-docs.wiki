@@ -8,6 +8,8 @@ The current multi-device solution uses the loki file server to store device mapp
 
 It also currently complicates the code as you essentially have to fetch the device mappings every-time you send or receive a message to ensure that you have the correct mappings. This is not ideal as it means there are always network calls going to the file server. To alleviate this, we use a local cache which updates every X minutes to throttle the calls.
 
+![current-implementation](https://user-images.githubusercontent.com/4365065/80046263-7b8c7500-854d-11ea-9e4c-f9a38420dda7.png)
+
 ## New Proposal
 
 ## Drawbacks
