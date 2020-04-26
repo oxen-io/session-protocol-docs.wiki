@@ -7,7 +7,7 @@ A friend request ("session request" in the UI) is just a regular message, except
 The Signal Protocol uses pre keys to establish a secure session. The way Signal does it is like this:
 
 1. Bob publishes his identity key and pre keys to a server.
-2. Alice fetches a "pre key bundle" from the server, and uses it to send an initial message to Bob.
+2. Alice fetches a pre key bundle from the server, and uses it to send an initial message to Bob.
 3. Bob receives and processes Alice's initial message.
 
 We don't have a central server, so for us the protocol looks like:
