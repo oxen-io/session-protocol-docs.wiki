@@ -35,4 +35,4 @@ Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him 
 
 **Declining a friend request:**
 
-When the user declines a friend request, the pre key bundle associated with that contact should be removed (why is this again?).
+When the user declines a friend request, the pre key bundle associated with that contact is removed (why is this again?).
