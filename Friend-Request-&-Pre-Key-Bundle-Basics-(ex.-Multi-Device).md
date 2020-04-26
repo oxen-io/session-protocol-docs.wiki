@@ -27,7 +27,7 @@ Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs
 
 # Friend Request Status
 
-The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section until the new implementation has been decided.
+The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section further until the new implementation has been decided.
 
 **Accepting a friend request:**
 
