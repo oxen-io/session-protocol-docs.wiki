@@ -31,7 +31,7 @@ The app maintains a friend request status for each user. This is currently being
 
 **Accepting a friend request:**
 
-Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him to establish a session with Alice. He then discards the pre key bundle. Alice, at this point, should have already used that same pre key bundle to establish her session with Bob.
+Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him to establish a session with Alice. He then discards the pre key bundle and uses the newly established session to send her a "friend request accepted" message (this is just a background message). Alice, at this point, should have already used that same pre key bundle to establish her session with Bob.
 
 **Declining a friend request:**
 
