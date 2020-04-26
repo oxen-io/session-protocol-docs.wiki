@@ -1,0 +1,26 @@
+**What's a friend request?**
+
+A friend request ("session request" in the UI) is just a regular message, except that it has a [pre key](https://en.wikipedia.org/wiki/Pre-shared_key) attached along with Alice's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
+
+**Why do they have pre keys attached?**
+
+The Signal Protocol uses pre keys to establish a secure session. The way Signal does it is like this:
+
+1. Bob publishes his identity key and pre keys to a server.
+2. Alice fetches a "pre key bundle" from the server, and uses it to send an initial message to Bob.
+3. Bob receives and processes Alice's initial message.
+
+We don't have a central server, so for us the protocol looks like:
+
+1. Alice generates a pre key bundle for Bob and attaches it to her initial message to Bob.
+2. Bob received and processes Alice's initial message.
+
+For a deeper understanding of pre keys and how they're used by the Signal Protocol, see [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/).
+
+**Why do they have Alice's display name attached (but not her profile picture)?**
+
+This is just so that we can tell Bob who sent him the friend request. We don't want to attach the profile picture though, because Alice could be a stranger to Bob and we don't want her to be able to send unsolicited content.
+
+**Why just text and no pictures, audio messages, etc.?**
+
+Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs to confirm that he indeed knows Alice and wants to be friends before we allow anything other than text to be exchanged.
