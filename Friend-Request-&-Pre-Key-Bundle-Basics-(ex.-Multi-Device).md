@@ -30,6 +30,7 @@ Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs
 The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section until the new implementation has been decided.
 
 **Accepting a friend request:**
+
 Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him to establish a session with Alice. He then discards the pre key bundle. Alice, at this point, should have already used that same pre key bundle to establish her session with Bob.
 
 **Declining a friend request:**
