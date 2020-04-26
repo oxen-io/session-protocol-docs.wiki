@@ -1,4 +1,4 @@
-**What's a friend request?**
+# What's a friend request?
 
 A friend request ("session request" in the UI) is just a regular message, except that it has a [pre key](https://en.wikipedia.org/wiki/Pre-shared_key) attached along with Alice's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
 
@@ -24,3 +24,11 @@ This is just so that we can tell Bob who sent him the friend request. We don't w
 **Why just text and no pictures, audio messages, etc.?**
 
 Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs to confirm that he indeed knows Alice and wants to be friends before we allow anything other than text to be exchanged.
+
+# Friend Request Status
+
+The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section until the new implementation has been decided.
+
+**Declining a friend request:**
+
+When the user declines a friend request, the pre key bundle associated with that contact should be removed (why is this again?).
