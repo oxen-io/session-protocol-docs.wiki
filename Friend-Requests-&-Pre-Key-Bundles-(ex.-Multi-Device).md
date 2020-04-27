@@ -49,3 +49,9 @@ This can happen if Alice sent Bob a friend request, Bob declined, but then Bob c
 * It's important that the app ignores friend request from before the user restored from seed (i.e. recovery phrase). Otherwise all sorts of nasty can happen.
 * We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
 * There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
+
+# Further Reading
+
+* [The Session Whitepaper](https://arxiv.org/pdf/2002.04609.pdf). Particularly sections 4.7 and 4.8.
+* [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)
+* [The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)
