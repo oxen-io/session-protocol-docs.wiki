@@ -8,7 +8,7 @@ Let's say Alice and Bob have an ongoing conversation. Alice now links a device. 
 
 As part of the linking process, A2 should've received a contact sync from A1. Upon receiving this contact sync, A2 should send out AFRs to the subset of the contacts it received from A1 for which it doesn't yet have a session (in theory this should be all of them). In the scenario outlined above, this subset should include B. Upon receiving A2's AFR, B should realize that A2 is linked to A1 and [therefore auto-accept it](https://github.com/loki-project/session-protocol-docs/wiki/Friend-Requests).
 
-Ideally the message should not appear to B at all in this case. It's auto-accepted anyway and it's very confusing to the user when it shows up.
+Ideally the AFR shouldn't appear to B at all in this case. It's auto-accepted anyway and it's very confusing to the user when it shows up.
 
 **Scenario 2:**
 
