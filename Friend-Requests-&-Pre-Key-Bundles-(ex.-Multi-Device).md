@@ -38,3 +38,16 @@ Upon receiving Bob's pre key bundle acknowledgement message, Alice establishes h
 **Declining a friend request:**
 
 When the user declines a friend request, the pre key bundle associated with that contact must be removed. This is because when we send a message, we check to see if we have a pre key bundle for the contact the message is aimed at. If we do then we start processing it to establish a session. Deleting the pre key bundle ensures that if we send a new message to the other user after having declined their friend request, it restarts the friend request process from scratch.
+
+**Auto-accepting a friend request:**
+
+Alice can auto-accept Bob's friend request if, upon receiving Bob's friend request, she realizes that she in fact already sent Bob a friend request. 
+
+This can happen if Alice sent Bob a friend request, Bob declined, but then Bob changed his mind and sent a friend request to Alice. In this case we want Alice to auto-accept the request and send a friend request accepted message back to Bob. We don't check that sending the friend request accepted message is successful. Even if it fails, Alice's friend request status for Bob will now be `FRIENDS` making it possible for her to send messages to Bob. Next time Bob receives a message, his friend request status for Alice will be updated to `FRIENDS`. If we do check for a successful send before updating Alice's friend request status for Bob to `FRIENDS`, we can end up in a deadlock where both users' friend request statuses are `PENDING`.
+
+**Corner cases:**
+
+* If Alice is already friends with Bob, but then receives a friend request from Bob, she should ignore it. Otherwise the following situation can occur: Alice and Bob are friends. Bob loses his database and his friend request status is reset to `NONE`. Bob now sends Alice a friend request. Alice's thread's friend request status is reset to `PENDING`.
+* It's important that the app ignores friend request from before the user restored from seed (i.e. recovery phrase).
+* We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
+* There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
