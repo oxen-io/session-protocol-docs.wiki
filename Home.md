@@ -1,1 +1,1 @@
-The documentation in this wiki describes the Session protocol. See [the architecture overview](https://github.com/loki-project/session-protocol-docs/wiki/Architecture-Overview) if you're not sure what the Session protocol is.
+The documentation in this wiki describes the Session protocol. See the [architecture overview](https://github.com/loki-project/session-protocol-docs/wiki/Architecture-Overview) if you're not sure what the Session protocol is.
