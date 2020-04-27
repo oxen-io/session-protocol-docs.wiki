@@ -12,7 +12,7 @@ Ideally the AFR shouldn't appear to B at all in this case. It's auto-accepted an
 
 **Scenario 2:**
 
-Alice hasn't ever messaged Bob. Now she links a device and starts chatting to Bob from either her master device or her slave device. Bob receives the friend request, checks the file server for device links belonging to Alice, and realizes that Alice has 2 devices. He always puts the received friend request in a thread associated with Alice's master device's public key. When he accepts the friend request, that message is sent to both of Alice's devices. The device that actually sent the friend request will interpret this as a friend request accepted message. The other device will ignore it as per the [Friend Request protocol](https://github.com/loki-project/session-protocol-docs/wiki/Friend-Requests). If the device that just ignored Bob's friend request accepted message now send a message to Bob, that will create a friend request that Bob will auto-accept. If, on the other hand, Bob sends another message before this happens, that message will also be ignored.
+Alice hasn't ever messaged Bob. Now she links a device and starts chatting to Bob from either her master device or her slave device. Bob receives the friend request, checks the file server for device links belonging to Alice, and realizes that Alice has 2 devices. He always puts the received friend request in a thread associated with Alice's master device's public key. When he accepts the friend request, a friend request accepted message is sent to the device that sent the friend request. Alice's other device will receive an AFR, and the user will need to manually accept for messages to be synced across their devices.
 
 **Scenario 3:**
 
