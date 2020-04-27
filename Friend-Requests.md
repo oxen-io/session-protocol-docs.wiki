@@ -1,6 +1,6 @@
 # What's a Friend Request?
 
-A friend request ("session request" in the UI) is just a regular message, except that it has a [pre key](https://en.wikipedia.org/wiki/Pre-shared_key) attached to it along with Alice's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
+A friend request ("session request" in the UI) is just a regular message, except that it has a pre key attached to it along with Alice's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
 
 **Why do they have pre keys attached?**
 
