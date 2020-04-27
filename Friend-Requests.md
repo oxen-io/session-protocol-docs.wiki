@@ -29,6 +29,12 @@ Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs
 
 The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section further until the new implementation has been decided.
 
+**State diagram:**
+
+To help visualize how this works, the state diagram for the friend request protocol:
+
+
+
 **Accepting a friend request:**
 
 To accept Alice's friend request Bob sends Alice a "friend request accepted" message (this is just a background message). In sending this message, Bob uses the pre key bundle she sent him earlier to establish a session with Alice. This automatically triggers Bob to send a message back to Alice containing the information needed for her to establish her session with Bob (as per the Signal Protocol). After establishing his session with Alice, Bob discards his pre key bundle. When Alice receives Bob's friend request accepted message, she marks Bob as a friend.
