@@ -62,6 +62,7 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 * There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
 
 **The UI:**
+
 TODO: Write a bit about when the input bar should be disabled, etc.
 
 # Further Reading
