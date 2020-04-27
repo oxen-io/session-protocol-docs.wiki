@@ -33,7 +33,7 @@ The app maintains a friend request status for each user. This is currently being
 
 To help visualize how this works, the state diagram for the friend request protocol:
 
-
+![](https://github.com/loki-project/session-protocol-docs/blob/master/images/friend_request_state_diagram.png)
 
 **Accepting a friend request:**
 
