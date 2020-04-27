@@ -31,7 +31,7 @@ The app maintains a friend request status for each user. This is currently being
 
 **Accepting a friend request:**
 
-Upon accepting Alice's friend request (as part of sending the friend request accepted message), Bob uses the pre key bundle she sent him to establish a session with Alice. This automatically triggers Bob to send that same pre key bundle back to Alice as an acknowledgement that he has established the session and the pre key he used for it (as per the Signal Protocol). He then discards the pre key bundle and uses the newly established session to send her a "friend request accepted" message (this is just a background message).
+To accept Alice's friend request Bob sends Alice a "friend request accepted" message (this is just a background message). In sending this message, Bob uses the pre key bundle she sent him earlier to establish a session with Alice. This automatically triggers Bob to send that same pre key bundle back to Alice as an acknowledgement that he has established the session and the pre key he used for it (as per the Signal Protocol). When that session has been established, Bob discards the pre key bundle and sends the actual friend request accepted background message.
 
 Upon receiving Bob's pre key bundle acknowledgement message, Alice establishes her Session with Bob. When she then receives Bob's friend request accepted message, she marks Bob as a friend.
 
