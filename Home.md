@@ -1,1 +1,1 @@
-Welcome to the session-protocol-docs-repo wiki!
+The documentation in this wiki describes the Session protocol. See [The Architecture Overview](https://github.com/loki-project/session-protocol-docs/wiki/Architecture-Overview) if you're not sure what the Session protocol is.
