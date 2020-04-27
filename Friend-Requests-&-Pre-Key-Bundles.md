@@ -37,4 +37,4 @@ Upon receiving Bob's pre key bundle acknowledgement message, Alice establishes h
 
 **Declining a friend request:**
 
-When the user declines a friend request, the pre key bundle associated with that contact must be removed. This is because when we send a message, we check to see if we have a pre key bundle for the contact the message is aimed at. If we do then we start processing it to establish a session. Deleting the pre key bundle ensures that if we send a message to the other user, it starts the friend request process all over again.
+When the user declines a friend request, the pre key bundle associated with that contact must be removed. This is because when we send a message, we check to see if we have a pre key bundle for the contact the message is aimed at. If we do then we start processing it to establish a session. Deleting the pre key bundle ensures that if we send a new message to the other user after having declined their friend request, it restarts the friend request process from scratch.
