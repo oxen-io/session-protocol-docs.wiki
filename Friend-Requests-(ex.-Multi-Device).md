@@ -25,7 +25,7 @@ This is just so that we can tell Bob who sent him the friend request. We don't w
 
 Again, we don't want Alice to be able to send Bob unsolicited content. Bob needs to confirm that he indeed knows Alice and wants to be friends before we allow anything other than text to be exchanged.
 
-# Friend Request Status
+# Friend Request Protocol
 
 The app maintains a friend request status for each user. This is currently being re-worked, so let's wait with updating this section further until the new implementation has been decided.
 
@@ -42,6 +42,17 @@ When the user declines a friend request, the pre key bundle associated with that
 Alice can auto-accept Bob's friend request if, upon receiving Bob's friend request, she realizes that she in fact already sent Bob a friend request. 
 
 This can happen if Alice sent Bob a friend request, Bob declined, but then Bob changed his mind and sent a friend request to Alice. In this case we want Alice to auto-accept the request and send a friend request accepted message back to Bob. We don't check that sending the friend request accepted message is successful. Even if it fails, Alice's friend request status for Bob will now be `FRIENDS` making it possible for her to send messages to Bob. Next time Bob receives a message, his friend request status for Alice will be updated to `FRIENDS`. If we **do** check for a successful send before updating Alice's friend request status for Bob to `FRIENDS`, we can end up in a deadlock where both users' friend request statuses are `PENDING`.
+
+**Group chats**
+
+Closed groups use [Session Requests]() (TODO: link to Session Requests docs) to establish sessions where needed and should not use the friend request system in any way. Open groups have nothing to do with friend requests and should not use the friend request system in any way.
+
+**Multi device:**
+
+* The app should auto-accept any friend requests from the user's own linked devices.
+* Alice should accept a friend request from one of Bob's linked devices if she is already friends with another one of his linked devices.
+* When Alice accepts Bob's friend request, she should accept all outstanding friend requests with Bob's linked devices and try to establish sessions with the subset of Bob's devices that haven't sent a friend request.
+* **The dreaded "Please accept to enable messages to be synced across devices" message**. This is its own can of worms and deserves its own documentation page.
 
 **Corner cases and notes:**
 
