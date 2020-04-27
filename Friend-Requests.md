@@ -61,6 +61,9 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 * We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
 * There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
 
+**The UI:**
+TODO: Write a bit about when the input bar should be disabled, etc.
+
 # Further Reading
 
 * [The Session Whitepaper](https://arxiv.org/pdf/2002.04609.pdf). Particularly sections 4.7 and 4.8.
