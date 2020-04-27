@@ -54,19 +54,19 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 * When Alice accepts Bob's friend request, she should accept all outstanding friend requests with Bob's linked devices and try to establish sessions with the subset of Bob's devices that haven't sent a friend request.
 * [The dreaded "Please accept to enable messages to be synced across devices" message]() (TODO: link to docs on this topic). This is its own can of worms and deserves its own documentation page.
 
-**Corner cases and notes:**
-
-* If Alice is already friends with Bob, but then receives a friend request from Bob, she shouldn't update her friend request status for Bob. Otherwise the following situation can occur: Alice and Bob are friends. Bob loses his database and his friend request status is reset to `NONE`. Bob now sends Alice a friend request. Alice's thread's friend request status is changed from `FRIENDS` to `PENDING`. (TODO: add a note about the pre key bundle stuff that happens in the background here)
-* It's important that the app ignores friend request from before the user restored from seed (i.e. recovery phrase). Otherwise all sorts of nasty can happen.
-* We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
-* There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
-
 **Disabling the input bar:**
 
 * As mentioned before friend requests have nothing to do with groups, so if the thread in question is a group thread the input bar should always be enabled.
 * The attachments button should be disabled until Alice and Bob are friends to prevent unsolicited content from being sent.
 * If the thread in question is a note to self thread, the input bar should always be enabled (including the attachments button).
 * If the friend request status is `PENDING` for **any** of the other user's linked devices, the input bar should be disabled.
+
+**Corner cases and notes:**
+
+* If Alice is already friends with Bob, but then receives a friend request from Bob, she shouldn't update her friend request status for Bob. Otherwise the following situation can occur: Alice and Bob are friends. Bob loses his database and his friend request status is reset to `NONE`. Bob now sends Alice a friend request. Alice's thread's friend request status is changed from `FRIENDS` to `PENDING`. (TODO: add a note about the pre key bundle stuff that happens in the background here)
+* It's important that the app ignores friend request from before the user restored from seed (i.e. recovery phrase). Otherwise all sorts of nasty can happen.
+* We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
+* There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
 
 # Further Reading
 
