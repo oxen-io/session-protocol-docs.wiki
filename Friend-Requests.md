@@ -4,7 +4,7 @@ A friend request ("session request" in the UI) is just a regular message, except
 
 **Why do they have pre keys attached?**
 
-The Signal Protocol uses pre keys to establish a secure session. The way Signal does it is like this:
+The Signal protocol uses pre keys to establish a secure session. The way Signal does it is like this:
 
 1. Bob publishes his identity key and pre keys to a server.
 2. Alice fetches a pre key bundle from the server, and uses it to send an initial message to Bob.
@@ -15,7 +15,7 @@ We don't have a central server, so for us the protocol looks like:
 1. Alice generates a pre key bundle for Bob and attaches it to her initial message to Bob.
 2. Bob received and processes Alice's initial message.
 
-For a deeper understanding of pre keys and how they're used by the Signal Protocol, see [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/).
+For a deeper understanding of pre keys and how they're used by the Signal protocol, see [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/).
 
 **Why do they have the sender's display name attached (but not her profile picture)?**
 
@@ -37,7 +37,7 @@ To help visualize how this works, the state diagram for the friend request proto
 
 **Accepting a friend request:**
 
-To accept Alice's friend request Bob sends Alice a "friend request accepted" message (this is just a background message). In sending this message, Bob uses the pre key bundle she sent him earlier to establish a session with Alice. This automatically triggers Bob to send a message back to Alice containing the information needed for her to establish her session with Bob (as per the Signal Protocol). After establishing his session with Alice, Bob discards his pre key bundle. When Alice receives Bob's friend request accepted message, she marks Bob as a friend.
+To accept Alice's friend request Bob sends Alice a "friend request accepted" message (this is just a background message). In sending this message, Bob uses the pre key bundle she sent him earlier to establish a session with Alice. This automatically triggers Bob to send a message back to Alice containing the information needed for her to establish her session with Bob (as per the Signal protocol). After establishing his session with Alice, Bob discards his pre key bundle. When Alice receives Bob's friend request accepted message, she marks Bob as a friend.
 
 **Declining a friend request:**
 
