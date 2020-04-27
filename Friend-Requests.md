@@ -63,7 +63,10 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 
 **Disabling the input bar:**
 
-TODO: write a bit about when the input bar should be disabled, etc.
+* As mentioned before friend requests have nothing to do with groups, so if the thread in question is a group thread the input bar should always be enabled.
+* The attachments button should be disabled until Alice and Bob are friends to prevent unsolicited content from being sent.
+* If the thread in question is a note to self thread, the input bar should always be enabled (including the attachments button).
+* If the friend request status is `PENDING` for **any** of the other user's linked devices, the input bar should be disabled.
 
 # Further Reading
 
