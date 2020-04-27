@@ -17,7 +17,7 @@ We don't have a central server, so for us the protocol looks like:
 
 For a deeper understanding of pre keys and how they're used by the Signal Protocol, see [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/).
 
-**Why do they have Alice's display name attached (but not her profile picture)?**
+**Why do they have the sender's display name attached (but not her profile picture)?**
 
 This is just so that we can tell Bob who sent him the friend request. We don't want to attach the profile picture though, because Alice could be a stranger to Bob and we don't want her to be able to send unsolicited content.
 
