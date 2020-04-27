@@ -63,7 +63,7 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 
 **Disabling the input bar:**
 
-TODO: Write a bit about when the input bar should be disabled, etc.
+TODO: write a bit about when the input bar should be disabled, etc.
 
 # Further Reading
 
