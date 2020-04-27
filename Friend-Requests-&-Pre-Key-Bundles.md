@@ -31,8 +31,10 @@ The app maintains a friend request status for each user. This is currently being
 
 **Accepting a friend request:**
 
-Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him to establish a session with Alice. He then discards the pre key bundle and uses the newly established session to send her a "friend request accepted" message (this is just a background message). Alice, at this point, should have already used the pre key bundle she sent to Bob to establish her session with Bob. Upon receiving Bob's friend request accepted message, she marks Bob as a friend.
+Upon accepting Alice's friend request, Bob uses the pre key bundle she sent him to establish a session with Alice. This automatically triggers Bob to send that same pre key bundle back to Alice as an acknowledgement that he has established the session (as per the Signal Protocol). He then discards the pre key bundle and uses the newly established session to send her a "friend request accepted" message (this is just a background message).
+
+Upon receiving Bob's pre key bundle acknowledgement message, Alice establishes her Session with Bob. When she then receives Bob's friend request accepted message, she marks Bob as a friend.
 
 **Declining a friend request:**
 
-When the user declines a friend request, the pre key bundle associated with that contact is removed (why is this again?).
+When the user declines a friend request, the pre key bundle associated with that contact must be removed. This is because when we send a message, we check to see if we have a pre key bundle for the contact the message is aimed at. If we do then we start processing it to establish a session. Deleting the pre key bundle ensures that if we send a message to the other user, it starts the friend request process all over again.
