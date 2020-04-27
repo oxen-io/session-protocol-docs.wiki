@@ -16,4 +16,4 @@ Alice hasn't ever messaged Bob. Now she links a device and starts chatting to Bo
 
 **Scenario 3:**
 
-Alice's master device (A1) and slave device (A2) are linked. A1 has a session with Bob (B), but A2 doesn't. B now tries to send a message to A1. B realizes that A1 linked A2 and sends an AFR to A2 (the message to A1 just gets sent as usual). On A2 the AFR will now come up, and the user will need to manually accept for messages to be synced across their devices. This is the only scenario in which the user should be prompted to accept an AFR.
+Alice's master device (A1) and slave device (A2) are linked. A1 has a session with Bob (B), but A2 doesn't. B now tries to send a message to A1. B realizes that A1 linked A2 and sends an AFR to A2 (the message to A1 just gets sent as usual). On A2 the AFR will now come up, and the user will need to manually accept for messages to be synced across their devices.
