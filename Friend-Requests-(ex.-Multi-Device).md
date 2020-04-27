@@ -45,7 +45,7 @@ This can happen if Alice sent Bob a friend request, Bob declined, but then Bob c
 
 **Group chats**
 
-Closed groups use [Session Requests]() (TODO: link to Session Requests docs) to establish sessions where needed and should not use the friend request system in any way. Open groups have nothing to do with friend requests and should not use the friend request system in any way.
+Closed groups use [Session Requests]() (TODO: link to Session Requests docs) to establish sessions where needed and should not use the friend request system in any way. Open groups have nothing to do with friend requests either and shouldn't use the friend request system in any way.
 
 **Multi device:**
 
