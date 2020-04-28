@@ -18,9 +18,7 @@ Add Secondary device to any device that’s not a secondary device
    * The registration is now done.
    * Secondary device official sets something to accept it’s fate
    * Secondary device sends FRs to all currently known contacts
-      * Does contact have multiple devices
-         * Yes: send FR to all their devices
-         * No: send FR to their single identity
+      * It doesn't matter that contact have multiple devices, if we add their primary, they will sync to their secondary
 * Primary devices sends new device registration to all contacts?
 * Secondary device sends a friend request to all contacts?
 
