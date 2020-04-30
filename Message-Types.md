@@ -1,0 +1,3 @@
+- friend-request
+- auto-friend-request
+- session-request
