@@ -1,3 +1,6 @@
 - friend-request
+  - Used when manually making a friend request
 - auto-friend-request
+  - Used in multidevice for contact syncing
 - session-request
+  - Used in closed group when talking to non-friends
