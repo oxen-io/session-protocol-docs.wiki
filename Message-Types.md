@@ -10,7 +10,7 @@ Not actually a type of its own, but separated here for convenience. An auto-gene
 
 **Background message:**
 
-A broad term for a message that doesn't show up in the UI (i.e. it has no text attached).
+A broad term for a message that doesn't show up in the UI (i.e. it has no text or other content attached). An example of a background message is the friend request accepted message.
 
 **Session request:**
 
