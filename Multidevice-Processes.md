@@ -17,12 +17,11 @@ Add Secondary device to any device that’s not a secondary device
    * Secondary device updates it’s secondary pub key user object on the file server to show it’s a slave of a primary device
    * The registration is now done.
    * Secondary device official sets something to accept it’s fate
+* Begin contact/conversation syncing
    * Primary device sends a list of contacts to the Secondary device
    * Secondary device sends "automatic FRs" to all currently known contacts
       * It doesn't matter that contact have multiple devices, if we add their primary, they will sync to their secondary
    * Secondary device sends a session request to all closed group primary contact is in
-* Primary devices sends new device registration to all contacts?
-
 
 Unpair secondary device from primary device
 * Primary device signs the pairing signature and sends it ?
