@@ -2,7 +2,7 @@
 
 **Friend request:**
 
-A [friend request](https://github.com/loki-project/session-protocol-docs/wiki/Friend-Requests) ("session request" in the UI) is just a regular message, except that it has a [pre key](https://signal.org/docs/specifications/x3dh/#the-x3dh-protocol) attached to it along with the sender's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
+A [friend request](https://github.com/loki-project/session-protocol-docs/wiki/Friend-Requests) ("session request" in the UI) is just a regular message, except that it has a [pre key bundle](https://signal.org/docs/specifications/x3dh/#the-x3dh-protocol) attached to it along with the sender's display name (but not her profile picture), and that it's limited to text (i.e. no pictures, audio messages, etc.).
 
 **Auto-generated friend request:**
 
