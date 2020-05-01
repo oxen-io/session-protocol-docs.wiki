@@ -2,3 +2,4 @@ The implementation of closed groups is currently very similar to how Signal does
 
 * When a closed group is created or updated, the admin who made the change sends out an update message to all members involved. We've made this include linked devices by routing it through our https://github.com/loki-project/session-protocol-docs/wiki/Multi-Device-Message-Sending[multi device message sending logic].
 * When A2 is linked to A1, A1 sends A2 a closed group sync message containing the closed groups A1 is part of. Upon receiving this, A2 sends out https://github.com/loki-project/session-protocol-docs/wiki/Message-Types[session requests] to all members of the group they don't yet have a session with.
+* We added the concept of admins. Only admins can add or remove people from a group, or change the group's name.
