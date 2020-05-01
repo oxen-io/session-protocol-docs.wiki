@@ -35,12 +35,12 @@ The new process is as follows:
 3. `A` and `B` both follow the routine below when receiving messages
 
 **Upon receiving a `PreKey` or `CipherText` message:**
-  - **store the current active session** `PS` (Previous session in the context of the logic below)
+  - **store the current active session as** `PS` (Previous session in the context of the logic below)
   - decrypt the message
     - decrypting a message can cause the active session to change
   - if `sessionState == none` then it means that we haven't started a session reset
     - return early
-  - **get the current session** `CS`
+  - **get the current active session as** `CS`
   - if `PS` is `null` then abort (we didn't have a session before)
   - if `CS != PS` then sessions were changed
     - if `sessionState == received` then it means that the sender used an old session to contact us; we need to wait for them to use the new one
