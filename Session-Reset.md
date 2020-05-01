@@ -2,7 +2,7 @@
 
 Since Signal uses a centralised server, resetting a session is easy as the pre keys can be easily fetched. The process is as follows:
 
-1. `A` deletes all their sessions and sends `End Session` to `B`
+1. `A` deletes all their sessions and sends an `end session` message to `B`
 	  - `A` contacts the server and creates a new session
 2. `B` Gets this message and deletes all sessions.
 
