@@ -1,0 +1,17 @@
+This document outlines the device linking flow.
+
+1. Open the device linking view on the master device (found in the settings), prompting the app to start listening for device linking requests.
+2. Open the device linking view on the slave device (on the landing screen, i.e. before signup), prompting the app to send a [device link request](https://github.com/loki-project/session-protocol-docs/wiki/Message-Types), create a temporary public key and start polling for messages.
+...the device link request is sent from the slave device to the master device...
+3. The user authorizes on the master device.
+    - The master device stops listening for device link requests.
+    - The master device signs the device link with their authorization.
+    - The master device attempts to upload the device link to the file server.
+        - If this failed, stop and ask the user to check their internet connection.
+    - The master device attempts to send the authorized device link to the slave device.
+        - If this failed, attempt to remove the device link again from the file server, stop and ask the user to check their internet connection.
+    - The master device attempts to sync all contacts, closed groups and open groups to the slave device.
+4. Upon receiving the device link authorization, the slave device also attempts to upload the device link to the file server (it's acceptable if this fails).
+
+**Notes:**
+* If the slave device cancels during the device linking process, it must remove the temporary public key it created.
