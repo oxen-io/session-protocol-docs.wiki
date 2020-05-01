@@ -34,3 +34,7 @@ In the app settings, a master device can unlink a slave device. The flow for thi
 * Regardless of whether this succeeds or fails, delete all sessions with the slave device.
 
 TODO: We should probably check that sending the unlink device message was actually successful.
+
+* Upon receiving the unlink device message, the slave device checks that it was sent by the master device. 
+* It then checks that it has the device link in question in its database.
+* It then gets the device links for itself from the file server, and if the device link in question isn't there, it deletes all local data and resets the app.
