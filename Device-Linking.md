@@ -2,7 +2,9 @@ This document outlines the device linking flow.
 
 1. The device linking view is opened on the master device (found in the settings), prompting the app to start listening for device linking requests.
 2. The device linking view is opened on the slave device (on the landing screen, i.e. before signup), prompting the app to send a [device link request](https://github.com/loki-project/session-protocol-docs/wiki/Message-Types), create a temporary public key and start polling for messages.
+
 ...the device link request is sent from the slave device to the master device...
+
 3. The user authorizes on the master device.
     - The master device stops listening for device link requests.
     - The master device signs the device link with their authorization.
