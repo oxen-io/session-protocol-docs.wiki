@@ -14,9 +14,34 @@ A broad term for a message that doesn't show up in the UI (i.e. it has no text o
 
 **Session request:**
 
-Technically a friend request, but without any text (making it essentially a background message) and with a special session request flag set. Used in closed groups by members to establish sessions with eachother.
+Technically a friend request (i.e. it has a pre key bundle attached), but without any text (making it essentially a background message) and with a special session request flag set. Used in closed groups by members to establish sessions with eachother.
 
-TODO: Remaining message types
+**Address message:**
+
+Originally used to exchange info needed to establish a P2P session. Currently not in use.
+
+**Session reset (also called session restore):**
+
+Technically a friend request (i.e. it has a pre key bundle attached), but without any text (making it essentially a background message) and with a special session reset flag set. Used to initiate a session reset.
+
+**Device link message:**
+
+Used to create a device link between a master device and a slave device. A device link message contains:
+
+* The hex encoded public key of the master device
+* The hex encoded public key of the slave device
+* A slave signature (the master device's public key signed by the slave device)
+* An optional master signature (the slave device's public key signed by the master device)
+
+If the master signature isn't present, the device link message is considered a device link request. Otherwise, it's considered a device link authorization.
+
+**Unlink device message:**
+
+A background message with a special unlink device flag set. Sent from a master device to a slave device to signal that it should unlink itself and delete all local data.
+
+**Open group sync message:**
+
+A type of sync message containing the URLs for the open groups a user is part of. Used during device linking to "sync over" open groups from the master device to the slave device.
 
 # Signal Message Types
 
