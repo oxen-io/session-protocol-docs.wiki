@@ -5,7 +5,7 @@ This document outlines the device linking flow.
 
 ...the device link request is sent from the slave device to the master device...
 
-3. The user authorizes on the master device.
+3. After receiving the device link request, the user authorizes on the master device.
     - The master device stops listening for device link requests.
     - The master device signs the device link with their authorization.
     - The master device attempts to upload the device link to the file server.
