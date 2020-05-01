@@ -22,7 +22,7 @@ This document outlines the device linking and unlinking flows.
 
 # Unlinking
 
-Unlinking can essentially happen in two ways. Either the master device unlinks the slave device or the slave device simply deletes all its data. We'll just discuss the first case here as the second is trivial.
+Unlinking can essentially happen in two ways: either the master device unlinks the slave device or the slave device simply deletes all its data. We'll just discuss the first case here as the second is trivial.
 
 **The master device unlinks the slave device:**
 
