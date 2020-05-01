@@ -23,7 +23,7 @@ We have to introduce a session reset state (let's call it `SessionState`) which 
 
 The new process is as follows:
 
-1. `A` sends an `EndSession` message with an attached `PreKeyBundle` and archives its own session.
+1. `A` sends an `EndSession` message with an attached `PreKeyBundle` and archives its own session
 	  - `sessionState = initiated`
 	  - the session is archived but not deleted, as we could still get a message from `B` using the old session that we'd then still want to be able to decrypt
 	  - the user sees `session reset in progress`
