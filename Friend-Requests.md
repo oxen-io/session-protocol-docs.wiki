@@ -59,6 +59,7 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 * Alice should accept a friend request from one of Bob's linked devices if she's already friends with another one of his linked devices.
 * When Alice accepts Bob's friend request, she should accept all outstanding friend requests with Bob's linked devices and try to establish sessions with the subset of Bob's devices that haven't sent a friend request.
 * [The dreaded "Please accept to enable messages to be synced across devices" message](https://github.com/loki-project/session-protocol-docs/wiki/Auto-Generated-Friend-Requests). This is its own can of worms and deserves its own documentation page.
+* TODO: Handling a friend request accepted message sent by a slave device.
 
 **Disabling the input bar:**
 
