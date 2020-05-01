@@ -1,4 +1,6 @@
-This document outlines the device linking flow.
+This document outlines the device linking and unlinking flows.
+
+# Linking
 
 1. The device linking view is opened on the master device (found in the settings), prompting the app to start listening for device linking requests.
 2. The device linking view is opened on the slave device (on the landing screen, i.e. before signup), prompting the app to create a temporary public key, send a [device link request](https://github.com/loki-project/session-protocol-docs/wiki/Message-Types), and start polling for messages.
@@ -17,3 +19,18 @@ This document outlines the device linking flow.
 
 **Notes:**
 * If the slave device cancels during the device linking process, it must remove the temporary public key it created.
+
+# Unlinking
+
+Unlinking can essentially happen in two ways. Either the master device unlinks the slave device or the slave device simply deletes all its data. We'll just discuss the first case here as the second is trivial.
+
+**The master device unlinks the slave device:**
+
+In the app settings, a master device can unlink a slave device. The flow for this is:
+
+* The master device attempts to remove the device link on the file server.
+    - If this failed, stop and ask the user to check their internet connection.
+* The master device sends an [unlink device message](https://github.com/loki-project/session-protocol-docs/wiki/Message-Types) to the slave device.
+* Regardless of whether this succeeds or fails, delete all sessions with the slave device.
+
+TODO: We should probably check that sending the unlink device message was actually successful.
