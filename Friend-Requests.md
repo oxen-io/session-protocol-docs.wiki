@@ -74,6 +74,8 @@ Closed groups use [Session Requests]() (TODO: link to docs on this topic) to est
 * It's important that the app ignores friend request from before the user restored from seed (i.e. recovery phrase). Otherwise all sorts of nasty can happen.
 * We shouldn't be able to skip from `NONE` to `FRIENDS`, so if a friend request acceptance message comes in and the friend request status for the other user is `NONE`, it should be ignored.
 * There should only ever be one outstanding friend request for a user. If a friend request is received while an existing friend request is already outstanding, the old friend request should be removed.
+* Friend request status is maintained per device and not per user. Keep this in mind when updating friend request status during message sending and receiving.
+* Make sure to roll back the friend request status to what it was before in case of a failed friend request message or a failed friend request accepted message.
 
 # Further Reading
 
