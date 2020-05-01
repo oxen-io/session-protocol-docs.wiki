@@ -13,7 +13,3 @@ Ideally the AFR shouldn't appear to B at all in this case. It's auto-accepted an
 **Scenario 2:**
 
 Alice hasn't ever messaged Bob. Now she links a device and starts chatting to Bob from either her master device or her slave device. Bob receives the friend request, checks the file server for device links belonging to Alice, and realizes that Alice has 2 devices. He always puts the received friend request in a thread associated with Alice's master device's public key. When he accepts the friend request, a friend request accepted message is sent to the device that sent the friend request. Alice's other device will receive an AFR, and the user will need to manually accept for messages to be synced across their devices.
-
-**Scenario 3:**
-
-Alice's master device (A1) and slave device (A2) are linked. A1 has a session with Bob (B), but A2 doesn't. B now tries to send a message to A1. B realizes that A1 linked A2 and sends an AFR to A2 (the message to A1 just gets sent as usual). On A2 the AFR will now come up, and the user will need to manually accept for messages to be synced across their devices.
