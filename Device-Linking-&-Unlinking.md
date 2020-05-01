@@ -38,5 +38,8 @@ TODO: We should probably check that sending the unlink device message was actual
 * Upon receiving the unlink device message, the slave device checks that it was sent by the master device. 
 * It then checks that it has the device link in question in its database.
 * It then gets the device links for itself from the file server, and checks that the device link in question IS there.
+
+Note that the device link as seen from the master device's perspective has been deleted at this point, but the device link as seen from the slave perspective hasn't (yes, there are two copies of essentially the same device link).
+
 * The slave device attempts to remove its own device link from the file server (it's acceptable if this fails).
 * It then deletes all its local data and resets the app.
