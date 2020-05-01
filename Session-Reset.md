@@ -34,7 +34,7 @@ The new process is as follows:
 	  - the user sees `session reset in progress`
 3. `A` and `B` both follow the routine below when receiving messages
 
-**Upon receiving a message (only applies to `PreKey` and `Cipher` messages):**
+**Upon receiving a `PreKey` or `Cipher` message:**
   - store the current active session `PS`
   - decrypt the message
     - decrypting a message can cause the active session to change
