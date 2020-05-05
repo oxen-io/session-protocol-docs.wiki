@@ -22,6 +22,5 @@ This works basically the same as how Signal does it, which is as follows:
 We modified this slightly as follows:
 
 * Take into account multi device when determining if a message is a note to self
+* Take into account multi device when sending the sync message (but exclude the current device)
 * Ignore note to self logic for device link messages
-
-TODO: Figure out how exactly to handle friend requests to self
