@@ -8,7 +8,7 @@ as of 2.0.6 release
 
 ## stats
 ```
-get_stats/v1
+/get_stats/v1
 ```
 ## logs
 ```
