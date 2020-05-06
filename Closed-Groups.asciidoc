@@ -3,3 +3,13 @@ The implementation of closed groups is currently very similar to how Signal does
 * When a closed group is created or updated, the admin who made the change sends out an update message to all members involved. We've made this include linked devices by routing it through our https://github.com/loki-project/session-protocol-docs/wiki/Multi-Device-Message-Sending[multi device message sending logic].
 * When A2 is linked to A1, A1 sends A2 a closed group sync message containing the closed groups A1 is part of. Upon receiving this, A2 sends out https://github.com/loki-project/session-protocol-docs/wiki/Message-Types[session requests] to all members of the group they don't yet have a session with.
 * We added the concept of admins. Only admins can add or remove people from a group, or change the group's name.
+
+# Multi Device
+
+To make closed groups work with multi device, a simple strategy has been used. When making a closed group, its members should **ONLY** contain master device public keys. For example, if you wanted to make a group with A, B and C, where A had 2 devices `Amaster` and `Aslave`, you would make a group and the members would be `[Amaster, B, C]`.
+
+Every time you want to send a message, you get all the members and their linked devices and send a message to them. In the case above you would send a message to `[Amaster, Aslave, B, C]`.
+
+Every time you receive a message, you need to get the master device of the message sender and check to see if they're a member of the closed group. If they are then you should process and show the message as if the master device sent it. We need to map the message sender to the master device because a slave device could send a message in the group.
+
+The strategy works solely because when creating a group, the creator will send out a `GROUP_UPDATE` message to all the members in the group (including secondary devices). If members receive this message and a group doesn't exist then it will be created. Due to this, the only time we need to sync across a closed group is during the initial device pairing. After this, the regular sync messages will be used for most group operations (message sending, updating, creating, leaving, etc..)
