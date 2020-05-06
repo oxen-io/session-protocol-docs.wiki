@@ -16,6 +16,7 @@ Loki migration summary:
 - v1 - serverId, servers for open groups, add default chat and rss feeds
 - v2 - pairingAuthorisations for multidevice
 - v3 - guardNodes
+- v4 - LNS (currently missing below)
 
 Current Schema, up to Signal v11, Loki v3:
 ```
