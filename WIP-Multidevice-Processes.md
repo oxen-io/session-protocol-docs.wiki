@@ -36,7 +36,7 @@ Any type of device receiving a message:
       * If not already a friend then is sender pubkey is also mapped to someone that is a friend?
 
 
-Any type of device sending a message:
+[Any type of device sending a message](https://github.com/loki-project/session-protocol-docs/wiki/Multi-Device-Message-Sending):
 
 1. Update the device links for the recipient if needed (i.e. if they're considered out of date).
 2. For each destination (master and slave), do the following:
