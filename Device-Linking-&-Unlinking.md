@@ -14,7 +14,7 @@ This document outlines the device linking and unlinking flows.
         - If this failed, stop and ask the user to check their internet connection.
     - The master device attempts to send the authorized device link to the slave device.
         - If this failed, attempt to remove the device link again from the file server, stop and ask the user to check their internet connection.
-    - The master device attempts to sync all contacts, closed groups and open groups to the slave device.
+    - The master device attempts to sync all closed groups and open groups to the slave device, and only after it has attempted the closed groups sync does it sync the master device's contacts (this is so that we avoid AFRs as much as possible).
 4. Upon receiving the device link authorization, the slave device also attempts to upload the device link to the file server (it's acceptable if this fails).
 
 **Notes:**
