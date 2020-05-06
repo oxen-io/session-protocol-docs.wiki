@@ -23,7 +23,7 @@ Add Secondary device to any device that’s not a secondary device
       * It doesn't matter that contact have multiple devices, if we add their primary, they will sync to their secondary
    * Secondary device sends a session request to all closed group primary contact is in
 
-Unpair secondary device from primary device
+[Unpair secondary device from primary device](https://github.com/loki-project/session-protocol-docs/wiki/Device-Linking-&-Unlinking)
 * Primary device signs the pairing signature and sends it ?
 * If this is the last secondary device on primary, de-escalate primary to normal device
 
