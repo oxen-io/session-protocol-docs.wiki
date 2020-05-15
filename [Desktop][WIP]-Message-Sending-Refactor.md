@@ -47,52 +47,39 @@ await sendPromise
 
 ### Pseudo Code
 
-#### sendUsingMultiDevice(user, message)
-
+#### sendUsingMultiDevice(user, message: OutgoingContentMessage)
 ```
-if message is a Sync Message
-    sendSyncMessage(message)
-    return 
-
 devices = getLinkedDevices(user)
-if SyncMessage.canSync(message) // Done this way because Sync message can only take in specific messages
-    remove our devices from `devices`
-    sendSyncMessage(message)
+sendMessageToDevices(devices, message)       
+```
+
+#### send(device, message: OutgoingContentMessage)
+```
+sendMessageToDevices([device], message)
+```
+
+#### sendMessageToDevices(devices, message: OutgoingContentMessage)
+```
+currentDevices = devices
+syncMessage = SyncMessage.from(message)
+if (syncMessage)
+    remove our devices from `currentDevices`
+    sendSyncMessage(syncMessage)
     
-for each device
-    queue(device, message)        
+for each currentDevices
+    queue(currentDevice, message) 
 ```
 
-#### send(device, message)
+#### sendSyncMessage(message: SyncMessage?)
 ```
-if message is a Sync Message
-    sendSyncMessage(message)
-    return 
-
-if message is Session Request
-    SessionManager.sendSessionRequest(device, message)
-    return
-
-if SyncMessage.canSync(message)
-    sendSyncMessage(message)
-    // If we sent a sync message to our device then don't queue it up
-    if `device` is our device
-        return
-
-queue(device, message)
-```
-
-#### sendSyncMessage(message)
-```
-if message is not SyncMessage and !SyncMessage.canSync(message)
+if message is undefined
     return
 
 for each of our device excluding current device:
-    syncMessage = SyncMessage.from(message) // A sync message from a sync message is itself
     queue(device, syncMessage)
 ```
 
-#### queue(device, message)
+#### queue(device, message: OutgoingContentMessage)
 ```
 if message is Session Request
     SessionManager.sendSessionRequest(device, message)
