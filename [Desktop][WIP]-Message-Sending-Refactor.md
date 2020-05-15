@@ -16,5 +16,61 @@ With the structure below, it will make it easy to create new messages if needed.
 
 Message sending will be completely replaced from Signals implementation. The design goal was to split the responsibility of the message sender where possible while also adding in the proposal to have a message sending queue. This queue allows us to save pending messages offline and try to ensure messages get send to the user once a session is established.
 
+![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82004557-8fd41580-96a6-11ea-98dc-318cecab470f.png)
 
-![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82003106-dde71a00-96a2-11ea-9338-16d83f7aaca5.png)
+## Message Queue
+The message queue is responsible for sending messages in an orderly fashion. If messages require a session, it ensures that a session is established before processing and sending the message. In the cases where session is not required (Medium group messages), it can process the messages straight away. 
+
+It is also responsible for queueing messages for multi device and creating sync messages.
+
+It relies upon `PendingMessageCache` to cache messages in the case where we are waiting for a session to be established.
+
+### Pseudo Code
+
+#### sendUsingMultiDevice(user, message)
+
+```
+if message is a Sync Message
+    sendSyncMessage(message)
+    return 
+
+devices = getLinkedDevices(user)
+if SyncMessage.canSync(message) // Done this way because Sync message can only take in specific messages
+    remove our devices from `devices`
+    sendSyncMessage(message)
+    
+for each device
+    if message is Session Request
+        SessionManager.sendSessionRequest(device, message)
+    else
+        queue(device, message)    
+```
+
+### send(device, message)
+```
+if message is a Sync Message
+    sendSyncMessage(message)
+    return 
+
+if message is Session Request
+    SessionManager.sendSessionRequest(device, message)
+    return
+
+if SyncMessage.canSync(message)
+    sendSyncMessage(message)
+    // If we sent a sync message to our device then don't queue it up
+    if `device` is our device
+        return
+
+queue(device, message)
+```
+
+### sendSyncMessage(message)
+```
+if message is not SyncMessage and !SyncMessage.canSync(message)
+    return
+
+for each of our device excluding current device:
+    syncMessage = SyncMessage.from(message) // A sync message from a sync message is itself
+    queue(device, syncMessage)
+```
