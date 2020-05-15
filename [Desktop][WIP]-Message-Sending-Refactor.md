@@ -25,7 +25,7 @@ It is also responsible for queueing messages for multi device and creating sync 
 
 It relies upon `PendingMessageCache` to cache messages in the case where we are waiting for a session to be established.
 
-## Promises
+### Promises
 
 One major change is that a promise will not be returned. Instead events will be fired when messages have been sent or failed to send. If the promise functionality is needed then it can be simply done by using the message's `identifier` as follows:
 ```
@@ -107,9 +107,17 @@ processPending(device)
 messages = PendingMessageCache.getPendingMessages(device)
 for each message:
     if SessionManager.hasSession()
-        promise = addToQueue(MessageSender.send(message))
+        promise = addToQueue(device, MessageSender.send(message))
         promise.then().catch() // Add or remove from pending message cache on success and failure
     else
         SessionManager.sendSessionRequestIfNeeded()
         return // Don't process any more messages
 ```
+
+# PendingMessageCache
+
+This is an abstraction for storing pending messages. Ideally we want to store pending messages in the database so that on next launch we can re-send the pending messages, but we don't want to constantly fetch pending messages from the database. Thus we have an intermediary cache which will store pending messages in memory and sync its state with the database on modification (add or remove).
+
+# Session Manager
+
+This class as it is named handles all the session related stuff. Ideally we want to call this directly when we want to send a session request but there could be cases where it's forgotten and the message queue is used instead. To fix that we handle those specific cases in the message queue and forward them to this manager class.
