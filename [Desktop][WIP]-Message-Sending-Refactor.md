@@ -25,6 +25,26 @@ It is also responsible for queueing messages for multi device and creating sync 
 
 It relies upon `PendingMessageCache` to cache messages in the case where we are waiting for a session to be established.
 
+## Promises
+
+One major change is that a promise will not be returned. Instead events will be fired when messages have been sent or failed to send. If the promise functionality is needed then it can be simply done by using the message's `identifier` as follows:
+```
+message = SomeOutgoingContentMessage()
+sendPromise = new Promise(resolve, reject) {
+    MessageQueue.onSuccess { (data)
+        if data.identifier == message.identifier
+            resolve()
+    }
+    MessageQueue.onFailure { (data, error)
+        if data.identifier == message.identifier
+            reject(error)
+    }
+}
+MessageQueue.send(device, message)
+await sendPromise
+ 
+```
+
 ### Pseudo Code
 
 #### sendUsingMultiDevice(user, message)
