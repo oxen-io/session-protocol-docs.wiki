@@ -81,3 +81,15 @@ if message is Session Request
 PendingMessageCache.addPendingMessage(device, message)
 processPending(device)
 ```
+
+### processPending(device)
+```
+messages = PendingMessageCache.getPendingMessages(device)
+for each message:
+    if SessionManager.hasSession()
+        promise = addToQueue(MessageSender.send(message))
+        promise.then().catch() // Add or remove from pending message cache on success and failure
+    else
+        SessionManager.sendSessionRequestIfNeeded()
+        return // Don't process any more messages
+```
