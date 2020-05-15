@@ -10,6 +10,11 @@ This also means that the old way of adding attachments will need to be replaced.
 
 With the structure below, it will make it easy to create new messages if needed.
 
-![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82001927-b478bf00-969f-11ea-8d0b-84c014b3c87f.jpg)
+![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82003016-a7110400-96a2-11ea-8fae-268c0a9666ed.jpg)
 
-# Messag
+# Message Sending
+
+Message sending will be completely replaced from Signals implementation. The design goal was to split the responsibility of the message sender where possible while also adding in the proposal to have a message sending queue. This queue allows us to save pending messages offline and try to ensure messages get send to the user once a session is established.
+
+
+![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82003106-dde71a00-96a2-11ea-9338-16d83f7aaca5.png)
