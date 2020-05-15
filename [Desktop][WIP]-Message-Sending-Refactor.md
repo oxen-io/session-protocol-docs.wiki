@@ -63,7 +63,7 @@ for each device
     queue(device, message)        
 ```
 
-### send(device, message)
+#### send(device, message)
 ```
 if message is a Sync Message
     sendSyncMessage(message)
@@ -82,7 +82,7 @@ if SyncMessage.canSync(message)
 queue(device, message)
 ```
 
-### sendSyncMessage(message)
+#### sendSyncMessage(message)
 ```
 if message is not SyncMessage and !SyncMessage.canSync(message)
     return
@@ -92,7 +92,7 @@ for each of our device excluding current device:
     queue(device, syncMessage)
 ```
 
-### queue(device, message)
+#### queue(device, message)
 ```
 if message is Session Request
     SessionManager.sendSessionRequest(device, message)
@@ -102,7 +102,7 @@ PendingMessageCache.addPendingMessage(device, message)
 processPending(device)
 ```
 
-### processPending(device)
+#### processPending(device)
 ```
 messages = PendingMessageCache.getPendingMessages(device)
 for each message:
