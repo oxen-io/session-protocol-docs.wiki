@@ -39,8 +39,8 @@ sendPromise = new Promise(resolve, reject) {
         if data.identifier == message.identifier
             reject(error)
     }
+    MessageQueue.send(device, message)
 }
-MessageQueue.send(device, message)
 await sendPromise
  
 ```
