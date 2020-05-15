@@ -24,8 +24,6 @@ This document outlines the device linking and unlinking flows.
 
 Unlinking can essentially happen in two ways: either the master device unlinks the slave device or the slave device simply deletes all its data. We'll just discuss the first case here as the second is trivial.
 
-**The master device unlinks the slave device:**
-
 In the app settings, a master device can unlink a slave device. The flow for this is:
 
 * The master device attempts to remove the device link on the file server.
