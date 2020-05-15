@@ -60,7 +60,7 @@ sendMessageToDevices([device], message)
 
 #### sendMessageToDevices(devices, message: OutgoingContentMessage)
 ```
-currentDevices = devices
+currentDevices = [...devices]
 syncMessage = SyncMessage.from(message)
 if (syncMessage)
     remove our devices from `currentDevices`
