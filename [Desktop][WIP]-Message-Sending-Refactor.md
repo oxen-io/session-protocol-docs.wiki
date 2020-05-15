@@ -1,4 +1,4 @@
-This document will outline the message sending refactor on Desktop which should make the code much simpler and more robust.
+This document will outline the message sending refactor on Desktop which should make the code much simpler and more robust. The changes below are also made with the proposal to split sessions from friend requests in mind.
 
 # Outgoing Messages
 
@@ -11,3 +11,5 @@ This also means that the old way of adding attachments will need to be replaced.
 With the structure below, it will make it easy to create new messages if needed.
 
 ![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82001927-b478bf00-969f-11ea-8d0b-84c014b3c87f.jpg)
+
+# Messag
