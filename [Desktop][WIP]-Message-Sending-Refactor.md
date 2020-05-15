@@ -16,7 +16,7 @@ With the structure below, it will make it easy to create new messages if needed.
 
 Message sending will be completely replaced from Signals implementation. The design goal was to split the responsibility of the message sender where possible while also adding in the proposal to have a message sending queue. This queue allows us to save pending messages offline and try to ensure messages get send to the user once a session is established.
 
-![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82004557-8fd41580-96a6-11ea-98dc-318cecab470f.png)
+![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82004987-8f884a00-96a7-11ea-8c48-ae543b3103be.png)
 
 ## Message Queue
 The message queue is responsible for sending messages in an orderly fashion. If messages require a session, it ensures that a session is established before processing and sending the message. In the cases where session is not required (Medium group messages), it can process the messages straight away. 
@@ -40,10 +40,7 @@ if SyncMessage.canSync(message) // Done this way because Sync message can only t
     sendSyncMessage(message)
     
 for each device
-    if message is Session Request
-        SessionManager.sendSessionRequest(device, message)
-    else
-        queue(device, message)    
+    queue(device, message)        
 ```
 
 ### send(device, message)
@@ -73,4 +70,14 @@ if message is not SyncMessage and !SyncMessage.canSync(message)
 for each of our device excluding current device:
     syncMessage = SyncMessage.from(message) // A sync message from a sync message is itself
     queue(device, syncMessage)
+```
+
+### queue(device, message)
+```
+if message is Session Request
+    SessionManager.sendSessionRequest(device, message)
+    return
+
+PendingMessageCache.addPendingMessage(device, message)
+processPending(device)
 ```
