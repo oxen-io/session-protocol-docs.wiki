@@ -57,7 +57,7 @@ Closed groups use [session requests](https://github.com/loki-project/session-pro
 
 * The app should auto-accept any friend requests from the user's own linked devices.
 * Alice should accept a friend request from one of Bob's linked devices if she's already friends with another one of his linked devices.
-* When Alice accepts Bob's friend request, she should accept all outstanding friend requests with Bob's linked devices and try to establish sessions with the subset of Bob's devices that haven't sent a friend request.
+* When Alice accepts Bob's friend request, she should accept all outstanding friend requests with Bob's linked devices and try to establish sessions with the subset of Bob's devices that haven't sent a friend request using auto-generated friend requests.
 * [The dreaded "Please accept to enable messages to be synced across devices" message](https://github.com/loki-project/session-protocol-docs/wiki/Auto-Generated-Friend-Requests). This is its own can of worms and deserves its own documentation page.
 * Upon sending or receiving a friend request accepted message, a device should send a contact sync message to its linked devices.
 
