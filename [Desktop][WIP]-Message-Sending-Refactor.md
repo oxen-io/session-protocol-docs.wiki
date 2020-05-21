@@ -10,13 +10,13 @@ This also means that the old way of adding attachments will need to be replaced.
 
 With the structure below, it will make it easy to create new messages if needed.
 
-![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82010104-82258c80-96b4-11ea-97bd-194c643f8eb2.jpg)
+![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82530657-28740500-9b81-11ea-9308-4258e64d2a9d.jpg)
 
 # Message Sending
 
 Message sending will be completely replaced from Signals implementation. The design goal was to split the responsibility of the message sender where possible while also adding in the proposal to have a message sending queue. This queue allows us to save pending messages offline and try to ensure messages get send to the user once a session is established.
 
-![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82004987-8f884a00-96a7-11ea-8c48-ae543b3103be.png)
+![message_sender-MessageSender](https://user-images.githubusercontent.com/4365065/82530660-2b6ef580-9b81-11ea-83c8-9fb1021d8d95.jpg)
 
 ## Message Queue
 The message queue is responsible for sending messages in an orderly fashion. If messages require a session, it ensures that a session is established before processing and sending the message. In the cases where session is not required (Medium group messages), it can process the messages straight away. 
