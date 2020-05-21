@@ -100,8 +100,10 @@ if !isMediumGroup && !hasSession
     return // Don't process any more messages
 
 for each message:
-    promise = addToQueue(device, MessageSender.send(message))
-    promise.then().catch() // Add or remove from pending message cache on success and failure
+    jobQueue = getJobQueue(device)
+    if !jobQueue.has(message.uuid)
+        promise = jobQueue.queue(message.uuid, MessageSender.send(message))
+        promise.then().catch() // Add or remove from pending message cache on success and failure
 ```
 
 # PendingMessageCache
