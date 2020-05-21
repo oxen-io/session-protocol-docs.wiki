@@ -115,3 +115,7 @@ This is an abstraction for storing pending messages. Ideally we want to store pe
 This class as it is named handles all the session related stuff. Ideally we want to call this directly when we want to send a session request but there could be cases where it's forgotten and the message queue is used instead. To fix that we handle those specific cases in the message queue and forward them to this manager.
 
 This will also be used in the receiving pipeline.
+
+# Message Encrypter
+
+The encrypter's responsibility is just to encrypt the plainText passed. **IT IS RESPONSIBLE FOR APPLY PADDING TO MESSAGES**
