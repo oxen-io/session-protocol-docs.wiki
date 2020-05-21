@@ -99,8 +99,8 @@ if !isMediumGroup && !hasSession
     SessionManager.sendSessionRequestIfNeeded()
     return // Don't process any more messages
 
+jobQueue = getJobQueue(device)
 for each message:
-    jobQueue = getJobQueue(device)
     if !jobQueue.has(message.uuid)
         promise = jobQueue.queue(message.uuid, MessageSender.send(message))
         promise.then().catch() // Add or remove from pending message cache on success and failure
