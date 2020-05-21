@@ -92,13 +92,16 @@ processPending(device)
 #### processPending(device)
 ```
 messages = PendingMessageCache.getPendingMessages(device)
+isMediumGroup = device is medium group
+hasSession = SessionManager.hasSession(device)
+
+if !isMediumGroup && !hasSession
+    SessionManager.sendSessionRequestIfNeeded()
+    return // Don't process any more messages
+
 for each message:
-    if SessionManager.hasSession()
-        promise = addToQueue(device, MessageSender.send(message))
-        promise.then().catch() // Add or remove from pending message cache on success and failure
-    else
-        SessionManager.sendSessionRequestIfNeeded()
-        return // Don't process any more messages
+    promise = addToQueue(device, MessageSender.send(message))
+    promise.then().catch() // Add or remove from pending message cache on success and failure
 ```
 
 # PendingMessageCache
