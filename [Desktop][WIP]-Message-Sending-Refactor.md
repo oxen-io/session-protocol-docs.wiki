@@ -118,4 +118,4 @@ This will also be used in the receiving pipeline.
 
 # Message Encrypter
 
-The encrypter's responsibility is just to encrypt the plainText passed. **IT IS RESPONSIBLE FOR APPLY PADDING TO MESSAGES**
+The encrypter's responsibility is just to encrypt the plainText passed. **IT IS RESPONSIBLE FOR APPLYING PADDING TO MESSAGES**
