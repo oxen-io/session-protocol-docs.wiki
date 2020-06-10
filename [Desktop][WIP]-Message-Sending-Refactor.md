@@ -10,7 +10,7 @@ This also means that the old way of adding attachments will need to be replaced.
 
 With the structure below, it will make it easy to create new messages if needed.
 
-![message_sender-Messages](https://user-images.githubusercontent.com/4365065/82530657-28740500-9b81-11ea-9308-4258e64d2a9d.jpg)
+![message_sender-Messages](https://user-images.githubusercontent.com/4365065/84212515-6f5e7600-ab01-11ea-84b5-bd92723b617c.jpg)
 
 # Message Sending
 
