@@ -1,3 +1,5 @@
+**TODO: Update for the removal of friend requests and multi device**
+
 This document outlines the main abstractions (layers) in the Session app. These layers should be as independent from eachother as possible.
 
 # Service Node / File Server / Open Group Communication Layer
