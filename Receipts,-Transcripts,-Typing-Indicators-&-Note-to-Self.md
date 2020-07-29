@@ -1,3 +1,5 @@
+**TODO: Update for the removal of friend requests and multi device**
+
 Signal sends various types of receipts and transcripts, along with typing indicators. This document outlines how we modified the behavior of these and why.
 
 **Receipts:**
