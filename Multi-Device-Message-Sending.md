@@ -1,3 +1,5 @@
+**TODO: Update for the removal of friend requests and multi device**
+
 This document outlines the multi device message sending flow.
 
 1. Update the device links for the recipient if needed (i.e. if they're considered out of date).
