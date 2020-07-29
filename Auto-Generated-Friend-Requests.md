@@ -1,3 +1,5 @@
+**TODO: Update for the removal of friend requests and multi device**
+
 ⚠️ This is a bad approach and we should come up with a better way of solving the underlying issue.
 
 The "Please accept to enable messages to be synced across devices" message that sometimes comes up in the app is an auto-generated friend request (AFR) used for multi device purposes. This document outlines when this AFR is supposed to be sent and why.
