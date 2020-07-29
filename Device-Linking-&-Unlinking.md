@@ -1,3 +1,5 @@
+**TODO: Update for the removal of friend requests and multi device**
+
 This document outlines the device linking and unlinking flows.
 
 # Linking
