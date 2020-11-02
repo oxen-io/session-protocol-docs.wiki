@@ -11,9 +11,8 @@ This document outlines the main abstractions (layers) in the Session app. These 
 
 # Session Protocol Layer
 
-* Customized session handling protocol on top of Signal's implementation (i.e. session reset and things like that)
-* Multi device protocol
-* Customized closed groups protocol on top of Signal's implementation
+* Customized session handling protocol on top of Signal's implementation (e.g. session reset)
+* Shared sender keys protocol. Used for closed groups.
 * Customized profile management protocol on top of Signal's implementation
 * Customized sync messages protocol on top of Signal's implementation
 * Customized transcripts, receipts & typing indicators protocol on top of Signal's implementation
