@@ -1,5 +1,3 @@
-**TODO: Update for the removal of friend requests and multi device**
-
 This document outlines the main abstractions (layers) in the Session app. These layers should be as independent from eachother as possible.
 
 # Service Node / File Server / Open Group Communication Layer
@@ -17,13 +15,12 @@ This document outlines the main abstractions (layers) in the Session app. These 
 * Multi device protocol
 * Customized closed groups protocol on top of Signal's implementation
 * Customized profile management protocol on top of Signal's implementation
-* Friend request protocol
 * Customized sync messages protocol on top of Signal's implementation
 * Customized transcripts, receipts & typing indicators protocol on top of Signal's implementation
 
 # Signal Protocol Layer
 
-Don't touch this. Ever.
+Don't touch this.
 
 # Push Notifications Layer
 
